@@ -1,0 +1,2458 @@
+{
+  "schemaVersion": 1,
+  "graphType": "undirected",
+  "vertices": [
+    {
+      "category": "Источники",
+      "name": "Кем ТЭЦ"
+    },
+    {
+      "category": "Источники",
+      "name": "Кем. ТЭЦ"
+    },
+    {
+      "category": "Потребители",
+      "name": "в сторону ул. Тургенева",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Диспетчерская ПУ",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Красноярская, 89, 91",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Красноярская, 93, 95",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Новая прачечная",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Ожоговое отделение",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Поликлиника №2",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Попова, 3а (д/с)",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Прачечная",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Роддом",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Терапия",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Тургенева, 128, 130",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Тургенева, 132, 134",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Тургенева, 136, 138",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. 40 л. Окт, 17а -д/ребён.",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. 40 л.Октяб, 17а- гараж",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. 40 лет Окт, 15а -д/с",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. 40 лет Октяб, 13а -д/с",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Александрова18 гар.",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Аллейная, 9",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Гурьевская, 16а",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Инициат, 90-ДЮК- возд.",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Инициат. 90-ДЮК-подз.",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Инициатив,75 (гараж)",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Инициативная, 23а",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Инициативная, 79",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Инициативная,77",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Инициативная,78",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Инициативная,82а-Луч",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Лазо,31а (до забора)",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Леонова, 17",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Попова, 5б",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Потемкина,7",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Спартака, 1",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Спартака, 2",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Спартака, 3",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Спартака, 5",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Спартака, 7",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Тургенева, 126",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Тургенева, 142",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Халтурина,7",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Черемховског,5",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Черемховского, 4",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Черемховского,5",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Шубина, 76, 78, 80",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Шубина, 82, 84",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Шубина, 87, 89",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Шубина, 91, 93",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул. Шубина, 95, 97",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул.Инициат,14а (кор.№ 2)",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ул.Инициативная, 16",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "УТ-90",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "Хирургия",
+      "additionalValue": 100
+    },
+    {
+      "category": "Потребители",
+      "name": "ЦТП",
+      "additionalValue": 100
+    },
+    {
+      "category": "Точки",
+      "name": "до врезки"
+    },
+    {
+      "category": "Точки",
+      "name": "к ул. Шубина, ул. Красноярская"
+    },
+    {
+      "category": "Точки",
+      "name": "КСЗ-1"
+    },
+    {
+      "category": "Точки",
+      "name": "КСЗ-2 (НО-18)"
+    },
+    {
+      "category": "Точки",
+      "name": "КСЗ-3"
+    },
+    {
+      "category": "Точки",
+      "name": "Н.О.- II-20"
+    },
+    {
+      "category": "Точки",
+      "name": "Н.О.- II-21"
+    },
+    {
+      "category": "Точки",
+      "name": "Н.О.1-98"
+    },
+    {
+      "category": "Точки",
+      "name": "Н.О.1-99"
+    },
+    {
+      "category": "Точки",
+      "name": "Н.О.24"
+    },
+    {
+      "category": "Точки",
+      "name": "Н.О.-II -1-35/1"
+    },
+    {
+      "category": "Точки",
+      "name": "Н.О.-III-38"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-1"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-2"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-3"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-3(ТК-III-17/1)"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-4"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-47/1"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-5"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-6"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-7"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-8"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-9"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-1"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-10"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-101"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-1А"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-2"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-2А"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-3"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-4"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-5"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-6"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-7"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-8"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-86"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-86А"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-87"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-87А"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-88"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-88А"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-89"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-89А"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-89Б"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-9"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-90"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-91"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-92"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-93"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-95"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-96"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-97"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-98"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-I-99"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-10"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-11"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-12"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-13"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-14"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-15"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-16"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-17"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-17 (ТП)"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-17/1"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-17/2"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-17/3"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-17/4"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-18"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-19"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-20"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-21"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-22"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-3"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-4"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-5"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-6"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-7"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-8"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-8А"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-II-9"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-10"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-11"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-12"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-13"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-14"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-15"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-16"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-17"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-19"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-20"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-21"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-22"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-23"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-24"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-25"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-26"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-27"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-28"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-29"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-29А"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-3"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-30"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-31"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-32"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-33"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-35"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-35 (ТК-III-41)"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-36"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-36 (ТК-III-41)"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-37"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-38"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-39"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-4"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-5"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-6"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-7"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-III-9"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-10"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-11"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-12"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-13"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-14"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-15"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-16"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-17"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-18"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-19"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-2"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-20"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-21"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-22"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-23"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-24"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-25"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-26"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-27"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-28"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-29"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-3"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-30"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-31"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-32"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-33"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-34"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-35"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-36"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-37"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-38"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-39"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-4"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-40"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-41"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-42"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-43"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-44"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-45"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-46"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-47"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-47/1"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-48"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-49"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-5"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-50"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-51"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-52"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-53"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-53 ж/д"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-54"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-54 а/д"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-55"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-56"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-57"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-58"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-59"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-6"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-60"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-61"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-63"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-64"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-65"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-66"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-67"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-68"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-69"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-7"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-70"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-71"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-72"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-8"
+    },
+    {
+      "category": "Точки",
+      "name": "НО-IV-9"
+    },
+    {
+      "category": "Точки",
+      "name": "опуск"
+    },
+    {
+      "category": "Точки",
+      "name": "От (.) врезки"
+    },
+    {
+      "category": "Точки",
+      "name": "ПНС-11"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК- 27/4"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК- 5/29"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК- 50/1"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК- 50/2"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК- 51"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-11"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-14/7"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-14/8"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-16/1"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-16/2"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-32/1"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-32/2"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-33/4"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-33/5"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-35/4"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-38/2"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-38/4"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-41/1"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-5/28"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-50/1"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-50/3"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-57/3"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-8/4*"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-85/1в"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-88/1"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-9"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-I-12"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-I-19"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-I-20"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-I-85"
+    },
+    {
+      "category": "Точки",
+      "name": "ТКII- 11/13"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-II-14"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-II-36/2"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-II-50"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-II-9"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-III- 47/1"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-III-17/2"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-III-41/1"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-III-47"
+    },
+    {
+      "category": "Точки",
+      "name": "ТК-III-47/10"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ЦТП",
+      "to": "в сторону ул. Тургенева",
+      "weight": 1
+    },
+    {
+      "from": "НО-1",
+      "to": "НО-2",
+      "weight": 1
+    },
+    {
+      "from": "НО-2",
+      "to": "НО-3",
+      "weight": 1
+    },
+    {
+      "from": "НО-2",
+      "to": "НО-3(ТК-III-17/1)",
+      "weight": 1
+    },
+    {
+      "from": "НО-3",
+      "to": "НО-4",
+      "weight": 1
+    },
+    {
+      "from": "НО-4",
+      "to": "НО-5",
+      "weight": 1
+    },
+    {
+      "from": "НО-5",
+      "to": "НО-6",
+      "weight": 1
+    },
+    {
+      "from": "НО-6",
+      "to": "НО-7",
+      "weight": 1
+    },
+    {
+      "from": "НО-7",
+      "to": "НО-8",
+      "weight": 1
+    },
+    {
+      "from": "НО-8",
+      "to": "НО-9",
+      "weight": 1
+    },
+    {
+      "from": "НО-9",
+      "to": "ТК-III-41/1",
+      "weight": 1
+    },
+    {
+      "from": "КСЗ-1",
+      "to": "НО-III-10",
+      "weight": 1
+    },
+    {
+      "from": "КСЗ-3",
+      "to": "НО-III-27",
+      "weight": 1
+    },
+    {
+      "from": "Н.О.24",
+      "to": "ул. Лазо,31а (до забора)",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-1",
+      "to": "НО-I-1А",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-2",
+      "to": "НО-I-2А",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-3",
+      "to": "НО-I-4",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-4",
+      "to": "НО-I-5",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-5",
+      "to": "ТК-I-12",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-6",
+      "to": "НО-I-7",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-7",
+      "to": "НО-I-8",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-8",
+      "to": "НО-I-9",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-9",
+      "to": "НО-I-10",
+      "weight": 1
+    },
+    {
+      "from": "ТК- 51",
+      "to": "Диспетчерская ПУ",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-10",
+      "to": "ТК-I-19",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-1А",
+      "to": "НО-I-2",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-2А",
+      "to": "НО-I-3",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-86",
+      "to": "НО-I-86А",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-87",
+      "to": "НО-I-87А",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-88",
+      "to": "НО-I-88А",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-89",
+      "to": "НО-I-89А",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-90",
+      "to": "НО-I-91",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-91",
+      "to": "НО-I-92",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-92",
+      "to": "НО-I-93",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-93",
+      "to": "НО-I-95",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-95",
+      "to": "НО-I-96",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-96",
+      "to": "НО-I-97",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-97",
+      "to": "НО-I-98",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-98",
+      "to": "НО-I-99",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-99",
+      "to": "НО-I-101",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-3",
+      "to": "НО-II-4",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-4",
+      "to": "НО-II-5",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-5",
+      "to": "НО-II-6",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-6",
+      "to": "НО-II-7",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-7",
+      "to": "НО-II-8",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-8",
+      "to": "НО-II-8А",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-9",
+      "to": "НО-II-10",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-2",
+      "to": "НО-IV-3",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-3",
+      "to": "НО-IV-4",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-4",
+      "to": "НО-IV-5",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-5",
+      "to": "НО-IV-6",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-6",
+      "to": "НО-IV-7",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-7",
+      "to": "НО-IV-8",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-8",
+      "to": "НО-IV-9",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-9",
+      "to": "НО-IV-10",
+      "weight": 1
+    },
+    {
+      "from": "ТК-14/8",
+      "to": "ул. Гурьевская, 16а",
+      "weight": 1
+    },
+    {
+      "from": "ТК-16/1",
+      "to": "ТК-16/2",
+      "weight": 1
+    },
+    {
+      "from": "ТК-32/1",
+      "to": "ул. Инициативная, 79",
+      "weight": 1
+    },
+    {
+      "from": "ТК-32/2",
+      "to": "ул. Спартака, 2",
+      "weight": 1
+    },
+    {
+      "from": "ТК-33/4",
+      "to": "ул. Спартака, 3",
+      "weight": 1
+    },
+    {
+      "from": "ТК-33/5",
+      "to": "ул. Спартака, 5",
+      "weight": 1
+    },
+    {
+      "from": "ТК-33/5",
+      "to": "ул. Спартака, 7",
+      "weight": 1
+    },
+    {
+      "from": "ТК-5/28",
+      "to": "ТК- 5/29",
+      "weight": 1
+    },
+    {
+      "from": "ТК-50/1",
+      "to": "ТК- 50/2",
+      "weight": 1
+    },
+    {
+      "from": "ТК-50/3",
+      "to": "ул. Инициативная,82а-Луч",
+      "weight": 1
+    },
+    {
+      "from": "ТК-57/3",
+      "to": "Роддом",
+      "weight": 1
+    },
+    {
+      "from": "ТК-88/1",
+      "to": "ул.Инициативная, 16",
+      "weight": 1
+    },
+    {
+      "from": "ТК-I-12",
+      "to": "НО-I-6",
+      "weight": 1
+    },
+    {
+      "from": "ТК-I-19",
+      "to": "ТК-I-20",
+      "weight": 1
+    },
+    {
+      "from": "ТК-I-85",
+      "to": "НО-I-86",
+      "weight": 1
+    },
+    {
+      "from": "Кем. ТЭЦ",
+      "to": "НО-II-3",
+      "weight": 1
+    },
+    {
+      "from": "Кем. ТЭЦ",
+      "to": "НО-III-3",
+      "weight": 1
+    },
+    {
+      "from": "Н.О.1-99",
+      "to": "ул. Черемховского,5",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-101",
+      "to": "НО-II-11",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-86А",
+      "to": "НО-I-87",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-87А",
+      "to": "НО-I-88",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-88А",
+      "to": "НО-I-89",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-89А",
+      "to": "НО-I-89Б",
+      "weight": 1
+    },
+    {
+      "from": "НО-I-89Б",
+      "to": "НО-I-90",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-10",
+      "to": "НО-II-11",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-11",
+      "to": "НО-II-12",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-12",
+      "to": "НО-II-13",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-13",
+      "to": "НО-II-14",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-14",
+      "to": "НО-II-15",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-15",
+      "to": "НО-II-16",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-16",
+      "to": "НО-II-17",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-17",
+      "to": "НО-II-18",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-18",
+      "to": "НО-II-19",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-19",
+      "to": "НО-II-20",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-20",
+      "to": "НО-II-21",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-21",
+      "to": "НО-II-22",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-22",
+      "to": "ТК-II-9",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-8А",
+      "to": "НО-II-9",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-3",
+      "to": "НО-I-1",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-3",
+      "to": "НО-III-4",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-4",
+      "to": "НО-III-5",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-5",
+      "to": "НО-III-6",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-6",
+      "to": "НО-III-7",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-7",
+      "to": "НО-III-9",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-9",
+      "to": "КСЗ-1",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-10",
+      "to": "НО-IV-11",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-11",
+      "to": "НО-IV-12",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-12",
+      "to": "НО-IV-13",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-13",
+      "to": "НО-IV-14",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-14",
+      "to": "НО-IV-15",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-15",
+      "to": "НО-IV-16",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-16",
+      "to": "НО-IV-17",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-17",
+      "to": "НО-IV-18",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-18",
+      "to": "НО-IV-19",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-19",
+      "to": "НО-IV-20",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-20",
+      "to": "НО-IV-21",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-21",
+      "to": "НО-IV-22",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-22",
+      "to": "НО-IV-23",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-23",
+      "to": "НО-IV-24",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-24",
+      "to": "НО-IV-25",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-25",
+      "to": "НО-IV-26",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-26",
+      "to": "НО-IV-27",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-27",
+      "to": "НО-IV-28",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-28",
+      "to": "НО-IV-29",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-29",
+      "to": "НО-IV-30",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-30",
+      "to": "НО-IV-31",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-31",
+      "to": "НО-IV-32",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-32",
+      "to": "НО-IV-33",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-33",
+      "to": "НО-IV-34",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-34",
+      "to": "НО-IV-35",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-35",
+      "to": "НО-IV-36",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-36",
+      "to": "НО-IV-37",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-37",
+      "to": "НО-IV-38",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-38",
+      "to": "НО-IV-39",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-39",
+      "to": "НО-IV-40",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-40",
+      "to": "НО-IV-41",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-41",
+      "to": "НО-IV-42",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-42",
+      "to": "НО-IV-43",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-43",
+      "to": "НО-IV-44",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-44",
+      "to": "НО-IV-45",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-45",
+      "to": "НО-IV-46",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-46",
+      "to": "НО-IV-47",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-47",
+      "to": "НО-IV-47/1",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-48",
+      "to": "НО-IV-49",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-49",
+      "to": "НО-IV-50",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-50",
+      "to": "НО-IV-51",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-51",
+      "to": "НО-IV-52",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-52",
+      "to": "НО-IV-53 ж/д",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-53",
+      "to": "НО-IV-54 а/д",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-54",
+      "to": "НО-IV-55",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-55",
+      "to": "НО-IV-56",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-56",
+      "to": "НО-IV-57",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-57",
+      "to": "НО-IV-58",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-58",
+      "to": "НО-IV-59",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-59",
+      "to": "НО-IV-60",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-60",
+      "to": "НО-IV-61",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-63",
+      "to": "НО-IV-64",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-64",
+      "to": "НО-IV-65",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-65",
+      "to": "НО-IV-66",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-66",
+      "to": "НО-IV-67",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-67",
+      "to": "НО-IV-68",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-68",
+      "to": "НО-IV-69",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-69",
+      "to": "НО-IV-70",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-70",
+      "to": "НО-IV-71",
+      "weight": 1
+    },
+    {
+      "from": "ТК- 27/4",
+      "to": "до врезки",
+      "weight": 1
+    },
+    {
+      "from": "ТК- 27/4",
+      "to": "ул. Потемкина,7",
+      "weight": 1
+    },
+    {
+      "from": "ТК- 50/1",
+      "to": "Ожоговое отделение",
+      "weight": 1
+    },
+    {
+      "from": "ТК- 50/1",
+      "to": "Хирургия",
+      "weight": 1
+    },
+    {
+      "from": "ТК-38/2",
+      "to": "ул. 40 л. Окт, 17а -д/ребён.",
+      "weight": 1
+    },
+    {
+      "from": "ТК-38/2",
+      "to": "ул. 40 л.Октяб, 17а- гараж",
+      "weight": 1
+    },
+    {
+      "from": "ТК-38/2",
+      "to": "ул. 40 лет Окт, 15а -д/с",
+      "weight": 1
+    },
+    {
+      "from": "ТК-38/4",
+      "to": "ул. 40 лет Октяб, 13а -д/с",
+      "weight": 1
+    },
+    {
+      "from": "ТК-85/1в",
+      "to": "ул.Инициат,14а (кор.№ 2)",
+      "weight": 1
+    },
+    {
+      "from": "ТК-II-14",
+      "to": "ул. Леонова, 17",
+      "weight": 1
+    },
+    {
+      "from": "ТК-II-50",
+      "to": "ул. Инициативная,78",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-10",
+      "to": "НО-III-11",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-11",
+      "to": "НО-III-12",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-12",
+      "to": "НО-III-13",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-13",
+      "to": "НО-III-14",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-14",
+      "to": "НО-III-15",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-15",
+      "to": "НО-III-16",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-16",
+      "to": "НО-III-17",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-17",
+      "to": "КСЗ-2 (НО-18)",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-17",
+      "to": "НО-1",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-19",
+      "to": "НО-III-20",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-20",
+      "to": "НО-III-21",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-21",
+      "to": "НО-III-22",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-22",
+      "to": "НО-III-23",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-23",
+      "to": "НО-III-24",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-24",
+      "to": "НО-III-25",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-25",
+      "to": "НО-III-26",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-26",
+      "to": "КСЗ-3",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-27",
+      "to": "НО-III-28",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-28",
+      "to": "НО-III-29",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-29",
+      "to": "НО-III-29А",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-30",
+      "to": "НО-III-31",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-31",
+      "to": "НО-III-32",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-32",
+      "to": "НО-III-33",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-33",
+      "to": "НО-III-35 (ТК-III-41)",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-35",
+      "to": "НО-1",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-35",
+      "to": "НО-III-36 (ТК-III-41)",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-36",
+      "to": "НО-III-37",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-37",
+      "to": "НО-III-38",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-38",
+      "to": "НО-III-39",
+      "weight": 1
+    },
+    {
+      "from": "ТК-III-47",
+      "to": "ТК-III- 47/1",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-17/1",
+      "to": "НО-II-17/2",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-17/2",
+      "to": "НО-II-17/3",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-17/3",
+      "to": "НО-II-17/4",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-17/4",
+      "to": "ТК-III-17/2",
+      "weight": 1
+    },
+    {
+      "from": "НО-III-29А",
+      "to": "НО-III-30",
+      "weight": 1
+    },
+    {
+      "from": "ТК-II-36/2",
+      "to": "опуск",
+      "weight": 1
+    },
+    {
+      "from": "Н.О.- II-20",
+      "to": "ул. Аллейная, 9",
+      "weight": 1
+    },
+    {
+      "from": "Н.О.- II-21",
+      "to": "ТК-8/4*",
+      "weight": 1
+    },
+    {
+      "from": "Н.О.-III-38",
+      "to": "ул. Халтурина,7",
+      "weight": 1
+    },
+    {
+      "from": "ТК-III-47/10",
+      "to": "НО-47/1",
+      "weight": 1
+    },
+    {
+      "from": "КСЗ-2 (НО-18)",
+      "to": "НО-III-19",
+      "weight": 1
+    },
+    {
+      "from": "НО-II-17 (ТП)",
+      "to": "НО-II-17/1",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "Красноярская, 89, 91",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "Тургенева, 128, 130",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "Тургенева, 132, 134",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "ул. Тургенева, 142",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "ул. Черемховского, 4",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "ул. Шубина, 82, 84",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "Красноярская, 93, 95",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "Новая прачечная",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "Поликлиника №2",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "ТК-41/1",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "Тургенева, 136, 138",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "ул. Тургенева, 126",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "ул. Шубина, 76, 78, 80",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "ул. Шубина, 87, 89",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "ул. Шубина, 91, 93",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "ул. Шубина, 95, 97",
+      "weight": 1
+    },
+    {
+      "from": "ул. Попова, 5б",
+      "to": "Попова, 3а (д/с)",
+      "weight": 1
+    },
+    {
+      "from": "Диспетчерская ПУ",
+      "to": "Прачечная",
+      "weight": 1
+    },
+    {
+      "from": "Диспетчерская ПУ",
+      "to": "Терапия",
+      "weight": 1
+    },
+    {
+      "from": "Н.О.-II -1-35/1",
+      "to": "ул. Спартака, 1",
+      "weight": 1
+    },
+    {
+      "from": "Кем ТЭЦ",
+      "to": "НО-IV-2",
+      "weight": 1
+    },
+    {
+      "from": "Н.О.1-98",
+      "to": "ул. Черемховског,5",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-47/1",
+      "to": "НО-IV-48",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-61",
+      "to": "ПНС-11",
+      "weight": 1
+    },
+    {
+      "from": "НО-IV-71",
+      "to": "НО-IV-72",
+      "weight": 1
+    },
+    {
+      "from": "От (.) врезки",
+      "to": "ТК-57/3",
+      "weight": 1
+    },
+    {
+      "from": "ПНС-11",
+      "to": "НО-IV-63",
+      "weight": 1
+    },
+    {
+      "from": "ТК-14/7",
+      "to": "ул. Леонова, 17",
+      "weight": 1
+    },
+    {
+      "from": "ТК-32/1",
+      "to": "ул. Инициатив,75 (гараж)",
+      "weight": 1
+    },
+    {
+      "from": "ТК-32/1",
+      "to": "ул. Инициативная,77",
+      "weight": 1
+    },
+    {
+      "from": "ТК-35/4",
+      "to": "ул. Инициат, 90-ДЮК- возд.",
+      "weight": 1
+    },
+    {
+      "from": "ТК-35/4",
+      "to": "ул. Инициат. 90-ДЮК-подз.",
+      "weight": 1
+    },
+    {
+      "from": "ТК-9",
+      "to": "ТК-11",
+      "weight": 1
+    },
+    {
+      "from": "ТКII- 11/13",
+      "to": "ул. Александрова18 гар.",
+      "weight": 1
+    },
+    {
+      "from": "УТ-90",
+      "to": "ул. Инициативная, 23а",
+      "weight": 1
+    },
+    {
+      "from": "ЦТП",
+      "to": "к ул. Шубина, ул. Красноярская",
+      "weight": 1
+    }
+  ]
+}
