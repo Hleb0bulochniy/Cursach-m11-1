@@ -35,6 +35,10 @@ public static class GraphJsonLoader
         if (data.edges == null)
             throw new InvalidOperationException("В JSON отсутствует список связей.");
 
+        if (data.schemaVersion != 1)
+            throw new InvalidOperationException(
+                "Неподдерживаемая версия JSON. Ожидалась schemaVersion = 1.");
+
         if (data.graphType != "undirected")
             throw new InvalidOperationException(
                 "Ожидался неориентированный граф (graphType = undirected).");

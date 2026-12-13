@@ -3,38 +3,40 @@ using UnityEngine;
 
 public class GraphMatrixController : MonoBehaviour
 {
-    private TextAsset graphJson;
+    [SerializeField] private TextAsset graphJson;
 
     public GraphData LoadedGraph { get; private set; }
     public AdjacencyMatrix Matrix { get; private set; }
+    public GraphImportValidationReport ValidationReport { get; private set; }
 
     public void LoadAndBuildMatrix()
     {
-        graphJson = Resources.Load<TextAsset>("graph_data");
-
-        if (graphJson == null)
-        {
-            Debug.LogError("Не удалось найти graph_data.json в папке Resources.");
-            return;
-        }
+        LoadedGraph = null;
+        Matrix = null;
+        ValidationReport = null;
 
         try
         {
-            LoadedGraph = GraphJsonLoader.Load(graphJson);
-            Matrix = AdjacencyMatrixBuilder.Build(LoadedGraph);
-            GraphValidator.Validate(Matrix);
+            GraphData loaded = GraphJsonLoader.Load(graphJson);
+            AdjacencyMatrix built = AdjacencyMatrixBuilder.Build(loaded);
+            GraphImportValidationReport report = GraphImportValidator.Validate(loaded, built);
+            LoadedGraph = loaded;
+            Matrix = built;
+            ValidationReport = report;
 
-            int nonZeroCount = GraphValidator.CountNonZeroElements(Matrix);
-
-            Debug.Log("Граф успешно загружен.");
-            Debug.Log("Количество вершин: " + Matrix.Size);
-            Debug.Log("Количество исходных связей: " + LoadedGraph.edges.Count);
-            Debug.Log("Количество ненулевых элементов матрицы: " + nonZeroCount);
-            Debug.Log("Матрица симметрична, проверка пройдена.");
+            Debug.Log("Импорт JSON завершён. Вершин: " + Matrix.Size +
+                      "; исходных связей: " + LoadedGraph.edges.Count + ".");
+            if (report.AllChecksPassed)
+                Debug.Log(report.ToString());
+            else
+                Debug.LogWarning(report.ToString());
         }
         catch (Exception exception)
         {
-            Debug.LogError("Ошибка построения матрицы: " + exception.Message);
+            LoadedGraph = null;
+            Matrix = null;
+            ValidationReport = null;
+            Debug.LogError("Импорт не пройден: " + exception.Message);
         }
     }
 }

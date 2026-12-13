@@ -23,9 +23,6 @@ public class SparseMatrixEditor
     {
         get { return data.NonZeroCount; }
     }
-
-    // Все публичные координаты задаются по учебнику: строки и столбцы от 1 до n.
-    // Возвращает false, если в указанной ячейке хранится ноль.
     public bool TryFind(int row, int column, out int value)
     {
         ValidateCoordinates(row, column);
@@ -44,9 +41,6 @@ public class SparseMatrixEditor
         value = data.VE[index];
         return true;
     }
-
-    // Изменяет уже существующую ненулевую связь.
-    // Для неориентированного графа обновляет обе симметричные ячейки.
     public void Change(int row, int column, int newValue)
     {
         ValidateCoordinates(row, column);
@@ -68,8 +62,6 @@ public class SparseMatrixEditor
 
         Scheme3Compressor.ValidatePackedData(data);
     }
-
-    // Добавляет новую связь, если обе симметричные ячейки пока равны нулю.
     public void Add(int row, int column, int value)
     {
         ValidateCoordinates(row, column);
@@ -85,15 +77,11 @@ public class SparseMatrixEditor
             throw new InvalidOperationException(
                 "Связь уже существует. Используйте Change для изменения значения.");
         }
-
-        // Вставка выполняется в оба направления.
         InsertAtLocation(firstLocation, value);
         InsertAtLocation(secondLocation, value);
 
         Scheme3Compressor.ValidatePackedData(data);
     }
-
-    // Удаляет связь вместе с обеими симметричными ячейками.
     public void Delete(int row, int column)
     {
         ValidateCoordinates(row, column);
@@ -108,8 +96,6 @@ public class SparseMatrixEditor
         if (firstIndex < 0 || secondIndex < 0)
             throw new InvalidOperationException(
                 "Нельзя удалить связь: один или оба элемента отсутствуют.");
-
-        // Удаляем сначала больший индекс, чтобы не сместить меньший.
         if (firstIndex > secondIndex)
         {
             RemoveAt(firstIndex);
@@ -129,9 +115,6 @@ public class SparseMatrixEditor
         return Scheme3Compressor.EncodeLocation(
             row - 1, column - 1, data.MatrixSize);
     }
-
-    // Бинарный поиск. Если позиция не найдена, возвращает отрицательное
-    // значение по правилу List<T>.BinarySearch.
     private int FindLocationIndex(int location)
     {
         return data.LD.BinarySearch(location);

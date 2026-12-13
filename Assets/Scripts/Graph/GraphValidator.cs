@@ -12,8 +12,6 @@ public static class GraphValidator
 
         if (matrix.GetLength(1) != n)
             throw new InvalidOperationException("Матрица не является квадратной.");
-
-        // Проверка симметричности.
         for (int i = 0; i < n; i++)
         {
             for (int j = i + 1; j < n; j++)
@@ -24,8 +22,6 @@ public static class GraphValidator
                         "] и [" + j + "," + i + "] различаются.");
             }
         }
-
-        // Для исходных данных без петель главная диагональ должна быть нулевой.
         for (int i = 0; i < n; i++)
         {
             if (matrix[i, i] != 0)

@@ -10,8 +10,6 @@ public static class AdjacencyMatrixBuilder
 
         int vertexCount = graph.vertices.Count;
         int[,] matrix = new int[vertexCount, vertexCount];
-
-        // Название вершины -> индекс строки/столбца матрицы.
         Dictionary<string, int> indexByName =
             new Dictionary<string, int>(StringComparer.Ordinal);
 
@@ -23,15 +21,16 @@ public static class AdjacencyMatrixBuilder
                 throw new InvalidOperationException(
                     "У вершины с индексом " + i + " отсутствует название.");
 
+            if (string.IsNullOrWhiteSpace(vertex.category))
+                throw new InvalidOperationException(
+                    "У вершины '" + vertex.name + "' не указана категория.");
+
             if (indexByName.ContainsKey(vertex.name))
                 throw new InvalidOperationException(
                     "Обнаружено повторяющееся название вершины: " + vertex.name);
 
             indexByName.Add(vertex.name, i);
         }
-
-        // Для неориентированного графа каждая связь заполняет две ячейки.
-        // Индексы в C# начинаются с 0, в пояснениях к матрице можно считать с 1.
         HashSet<string> processedEdges = new HashSet<string>(StringComparer.Ordinal);
 
         for (int i = 0; i < graph.edges.Count; i++)
@@ -55,9 +54,9 @@ public static class AdjacencyMatrixBuilder
                 throw new InvalidOperationException(
                     "Обнаружена петля у вершины '" + edge.from + "'.");
 
-            if (edge.weight == 0)
+            if (edge.weight <= 0)
                 throw new InvalidOperationException(
-                    "Вес связи №" + (i + 1) + " равен нулю.");
+                    "Вес связи №" + (i + 1) + " должен быть положительным числом.");
 
             int first = Math.Min(fromIndex, toIndex);
             int second = Math.Max(fromIndex, toIndex);

@@ -7,8 +7,6 @@ public class Scheme3Controller : MonoBehaviour
 
     public SparseMatrixData PackedMatrix { get; private set; }
     public int[,] RestoredMatrix { get; private set; }
-
-    // Можно привязать к отдельной кнопке "Сжать по схеме III".
     public void CompressAndCheck()
     {
         try
@@ -43,4 +41,16 @@ public class Scheme3Controller : MonoBehaviour
             Debug.LogError("Ошибка схемы III: " + exception.Message);
         }
     }
+    /// <summary>Повторно восстанавливает матрицу из актуальных массивов VE и LD.</summary>
+    public int[,] RefreshRestoredMatrix()
+    {
+        if (PackedMatrix == null)
+            throw new InvalidOperationException("Сначала выполните сжатие матрицы по схеме III.");
+
+        Scheme3Compressor.ValidatePackedData(PackedMatrix);
+        RestoredMatrix = Scheme3Compressor.Decompress(PackedMatrix);
+        Debug.Log("Восстановленная матрица обновлена из актуальных VE и LD.");
+        return RestoredMatrix;
+    }
+
 }

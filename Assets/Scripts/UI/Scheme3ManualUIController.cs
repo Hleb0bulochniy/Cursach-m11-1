@@ -4,20 +4,21 @@ using System.IO;
 using System.Text;
 using TMPro;
 using UnityEngine;
-
-/// <summary>
-/// Управляет заранее собранным в редакторе Unity интерфейсом.
-/// Ничего не создаёт и не перестраивает автоматически.
-/// </summary>
+using UnityEngine.UI;
+using MatrixTable;
 public class Scheme3ManualUIController : MonoBehaviour
 {
     [Header("Существующие контроллеры проекта")]
     [SerializeField] private GraphMatrixController graphController;
     [SerializeField] private Scheme3Controller scheme3Controller;
 
+    [Header("Таблица матрицы")]
+    [SerializeField] private MatrixTableController matrixTableController;
+
     [Header("Левая часть: текст внутри Scroll View")]
     [SerializeField] private TMP_Text outputText;
     [SerializeField] private TMP_Text statusText;
+    [SerializeField] private ScrollRect commentScrollRect;
 
     [Header("Правая часть: поля ввода")]
     [SerializeField] private TMP_InputField columnInput;
@@ -34,17 +35,14 @@ public class Scheme3ManualUIController : MonoBehaviour
 
     private void Start()
     {
-        SetStatus("Нажмите «Показать объекты» или сначала инициализируйте данные.");
+        SetStatus("Программа запущена.");
+        InitializeProgram();
     }
-
-    /// <summary>
-    /// Необязательная кнопка инициализации. Загружает JSON, строит матрицу,
-    /// сжимает её по схеме III и подготавливает редактор VE/LD.
-    /// </summary>
     public void InitializeProgram()
     {
         try
         {
+            SetStatus("Начата загрузка исходных данных.");
             if (graphController == null || scheme3Controller == null)
                 throw new InvalidOperationException("Не назначены GraphMatrixController или Scheme3Controller.");
 
@@ -57,9 +55,13 @@ public class Scheme3ManualUIController : MonoBehaviour
                 throw new InvalidOperationException("Не удалось выполнить сжатие по схеме III.");
 
             editor = new SparseMatrixEditor(scheme3Controller.PackedMatrix);
-            SetStatus("Данные загружены. Вершин: " + graphController.LoadedGraph.vertices.Count +
+            InitializeMatrixTable();
+            string validationDetails = graphController.ValidationReport != null
+                ? "\n\n" + graphController.ValidationReport.ToString()
+                : "";
+            SetStatus("Исходные данные успешно загружены. Вершин: " + graphController.LoadedGraph.vertices.Count +
                       "; связей: " + graphController.LoadedGraph.edges.Count +
-                      "; ненулевых элементов: " + editor.NonZeroCount + ".");
+                      "; ненулевых элементов: " + editor.NonZeroCount + "." + validationDetails);
         }
         catch (Exception ex)
         {
@@ -67,8 +69,6 @@ public class Scheme3ManualUIController : MonoBehaviour
             Debug.LogException(ex);
         }
     }
-
-    // Кнопка «Показать объекты».
     public void ShowObjects()
     {
         if (!EnsureData()) return;
@@ -92,8 +92,6 @@ public class Scheme3ManualUIController : MonoBehaviour
         SetOutput(sb.ToString());
         SetStatus("Показано объектов: " + vertices.Count + ". Номер объекта соответствует номеру строки/столбца матрицы.");
     }
-
-    // Кнопка «Показать связи».
     public void ShowConnections()
     {
         if (!EnsureData()) return;
@@ -114,8 +112,6 @@ public class Scheme3ManualUIController : MonoBehaviour
         SetOutput(sb.ToString());
         SetStatus("Показано исходных связей: " + edges.Count + ". Обратные записи не дублируются.");
     }
-
-    // Кнопка «Показать массивы».
     public void ShowArrays()
     {
         if (!EnsureData()) return;
@@ -135,8 +131,6 @@ public class Scheme3ManualUIController : MonoBehaviour
         SetOutput(sb.ToString());
         SetStatus("Выведены массивы VE и LD: по " + packed.VE.Count + " элементов.");
     }
-
-    // Кнопка «Найти в VE/LD».
     public void FindInVeLd()
     {
         if (!EnsureEditor()) return;
@@ -155,51 +149,48 @@ public class Scheme3ManualUIController : MonoBehaviour
         }
         catch (Exception ex) { SetStatus("Ошибка поиска: " + ex.Message); }
     }
-
-    // Кнопка «Добавить связь».
-    public void AddConnection()
+    public void ApplyChange()
     {
         if (!EnsureEditor()) return;
-        int row, column, value;
-        if (!TryReadCoordinates(out row, out column) || !TryReadValue(out value)) return;
-        try
-        {
-            editor.Add(row, column, value);
-            AfterEdit("Связь добавлена", row, column, value);
-        }
-        catch (Exception ex) { SetStatus("Ошибка добавления: " + ex.Message); }
-    }
 
-    // Кнопка «Изменить значение».
-    public void ChangeValue()
-    {
-        if (!EnsureEditor()) return;
-        int row, column, value;
-        if (!TryReadCoordinates(out row, out column) || !TryReadValue(out value)) return;
-        try
-        {
-            editor.Change(row, column, value);
-            AfterEdit("Значение изменено", row, column, value);
-        }
-        catch (Exception ex) { SetStatus("Ошибка изменения: " + ex.Message); }
-    }
-
-    // Кнопка «Удалить связь».
-    public void DeleteConnection()
-    {
-        if (!EnsureEditor()) return;
         int row, column;
-        if (!TryReadCoordinates(out row, out column)) return;
+        if (!TryReadCoordinates(out row, out column) || !TryReadValue(out int value))
+            return;
+
         try
         {
-            editor.Delete(row, column);
-            AfterEdit("Связь удалена", row, column, 0);
-        }
-        catch (Exception ex) { SetStatus("Ошибка удаления: " + ex.Message); }
-    }
+            bool exists = editor.TryFind(row, column, out int oldValue);
 
-    // Кнопка «Экспортировать». Экспортирует актуальные VE/LD в JSON прежнего формата:
-    // вершины + по одной записи на неориентированную связь.
+            if (value == 0)
+            {
+                if (!exists)
+                {
+                    SetStatus("Изменение не выполнено: связь уже отсутствует (значение равно 0).");
+                    return;
+                }
+
+                editor.Delete(row, column);
+                AfterEdit("Связь удалена", row, column, 0);
+                return;
+            }
+
+            if (exists)
+            {
+                editor.Change(row, column, value);
+                AfterEdit("Значение связи изменено с " + oldValue, row, column, value);
+            }
+            else
+            {
+                editor.Add(row, column, value);
+                AfterEdit("Новая связь добавлена", row, column, value);
+            }
+        }
+        catch (Exception ex)
+        {
+            SetStatus("Ошибка изменения: " + ex.Message);
+            Debug.LogException(ex);
+        }
+    }
     public void ExportUpdatedJson()
     {
         if (!EnsureEditor()) return;
@@ -219,8 +210,6 @@ public class Scheme3ManualUIController : MonoBehaviour
                 vertices = new List<VertexData>(vertices),
                 edges = new List<EdgeData>()
             };
-
-            // i < j: каждая неориентированная связь записывается один раз.
             for (int i = 0; i < matrix.GetLength(0); i++)
             {
                 for (int j = i + 1; j < matrix.GetLength(1); j++)
@@ -258,9 +247,7 @@ public class Scheme3ManualUIController : MonoBehaviour
 
     private void AfterEdit(string message, int row, int column, int value)
     {
-        // Контроль корректности сжатых массивов и симметрии восстановленной матрицы.
-        Scheme3Compressor.ValidatePackedData(scheme3Controller.PackedMatrix);
-        int[,] matrix = Scheme3Compressor.Decompress(scheme3Controller.PackedMatrix);
+        int[,] matrix = scheme3Controller.RefreshRestoredMatrix();
         for (int i = 0; i < matrix.GetLength(0); i++)
         {
             if (matrix[i, i] != 0) throw new InvalidOperationException("Обнаружен ненулевой элемент на диагонали.");
@@ -269,10 +256,33 @@ public class Scheme3ManualUIController : MonoBehaviour
                     throw new InvalidOperationException("После операции нарушена симметричность матрицы.");
         }
 
+        if (matrixTableController != null)
+            matrixTableController.UpdateRestoredMatrix(matrix);
+
         string result = message + ": [" + row + ", " + column + "]";
         if (value != 0) result += ", новое значение: " + value;
         result += ". VE/LD содержат " + editor.NonZeroCount + " элементов.";
         SetStatus(result);
+    }
+
+    private void InitializeMatrixTable()
+    {
+        if (matrixTableController == null)
+        {
+            Debug.LogWarning("MatrixTableController не назначен. Таблица матрицы не будет получать данные.");
+            return;
+        }
+
+        int count = graphController.LoadedGraph.vertices.Count;
+        string[] names = new string[count];
+
+        for (int i = 0; i < count; i++)
+            names[i] = graphController.LoadedGraph.vertices[i].name;
+
+        matrixTableController.Initialize(
+            graphController.Matrix.Values,
+            scheme3Controller.RestoredMatrix,
+            names);
     }
 
     private bool EnsureData()
@@ -283,7 +293,10 @@ public class Scheme3ManualUIController : MonoBehaviour
             return false;
         }
         if (graphController.LoadedGraph == null || graphController.Matrix == null || scheme3Controller.PackedMatrix == null)
+        {
+            SetStatus("Данные ещё не готовы. Повторная попытка инициализации.");
             InitializeProgram();
+        }
         return graphController.LoadedGraph != null && graphController.Matrix != null && scheme3Controller.PackedMatrix != null;
     }
 
@@ -323,11 +336,6 @@ public class Scheme3ManualUIController : MonoBehaviour
             SetStatus("Введите целое число в поле нового значения.");
             return false;
         }
-        if (value == 0)
-        {
-            SetStatus("Новое значение должно быть ненулевым. Для удаления используйте кнопку «Удалить связь».");
-            return false;
-        }
         return true;
     }
 
@@ -339,14 +347,29 @@ public class Scheme3ManualUIController : MonoBehaviour
 
     private void SetStatus(string value)
     {
-        if (statusText != null) statusText.text = value;
-        Debug.Log(value);
+        string entry = "[" + DateTime.Now.ToString("HH:mm:ss") + "] " + value;
+
+        if (statusText != null)
+        {
+            if (string.IsNullOrEmpty(statusText.text))
+                statusText.text = entry;
+            else
+                statusText.text += "\n" + entry;
+
+            if (commentScrollRect != null)
+            {
+                Canvas.ForceUpdateCanvases();
+                commentScrollRect.verticalNormalizedPosition = 0f;
+                Canvas.ForceUpdateCanvases();
+            }
+        }
+
+        Debug.Log(entry);
     }
 
     private static string Pad(string value, int width)
     {
         value = value ?? string.Empty;
-        // Обрезаем длинные значения, чтобы сохранять ширину условных столбцов.
         if (value.Length > width - 1) value = value.Substring(0, width - 2) + "…";
         return value.PadRight(width);
     }

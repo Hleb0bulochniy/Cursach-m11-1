@@ -30,7 +30,6 @@ public static class MatrixComparison
                               "]: исходное значение = " + first[i, j] +
                               ", восстановленное = " + second[i, j] + ".";
                     return false;
-                    // aa
                 }
             }
         }

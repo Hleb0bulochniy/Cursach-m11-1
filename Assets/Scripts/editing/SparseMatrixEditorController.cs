@@ -1,9 +1,11 @@
 using System;
 using UnityEngine;
+using MatrixTable;
 
 public class SparseMatrixEditorController : MonoBehaviour
 {
     [SerializeField] private Scheme3Controller scheme3Controller;
+    [SerializeField] private MatrixTableController matrixTableController;
 
     private SparseMatrixEditor editor;
 
@@ -23,8 +25,6 @@ public class SparseMatrixEditorController : MonoBehaviour
             Debug.LogError("Ошибка инициализации редактора: " + exception.Message);
         }
     }
-
-    // Тестовый поиск. Координаты задаются с 1.
     public void FindExample(int row, int column)
     {
         if (!EnsureInitialized())
@@ -71,13 +71,11 @@ public class SparseMatrixEditorController : MonoBehaviour
             action();
             Debug.Log(operationName + " выполнено успешно. Ненулевых элементов: " +
                       editor.NonZeroCount);
-
-            // Контроль: после каждой операции проверяем, что сжатая матрица корректна,
-            // а восстановленная матрица остаётся симметричной.
-            int[,] restored = Scheme3Compressor.Decompress(
-                scheme3Controller.PackedMatrix);
-
+            int[,] restored = scheme3Controller.RefreshRestoredMatrix();
             ValidateSymmetry(restored);
+
+            if (matrixTableController != null)
+                matrixTableController.UpdateRestoredMatrix(restored);
         }
         catch (Exception exception)
         {

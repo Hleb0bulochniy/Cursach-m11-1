@@ -15,9 +15,6 @@ public class VertexData
 {
     public string category;
     public string name;
-
-    // Поле присутствует только у некоторых категорий.
-    // Если в JSON его нет, JsonUtility оставит значение равным 0.
     public int additionalValue;
 }
 

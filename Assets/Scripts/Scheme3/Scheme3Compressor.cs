@@ -3,9 +3,6 @@ using System.Collections.Generic;
 
 public static class Scheme3Compressor
 {
-    // Упаковка по схеме III Тьюарсона.
-    // В учебнике i и j начинаются с 1.
-    // Обход выполняется по столбцам, внутри столбца — по строкам.
     public static SparseMatrixData Compress(AdjacencyMatrix source)
     {
         if (source == null)
@@ -25,7 +22,6 @@ public static class Scheme3Compressor
 
                 if (value != 0)
                 {
-                    // Перевод индексов C# (0-based) в индексы учебника (1-based).
                     int textbookI = i + 1;
                     int textbookJ = j + 1;
 
@@ -39,9 +35,6 @@ public static class Scheme3Compressor
 
         return new SparseMatrixData(n, values, locations);
     }
-
-    // Восстановление координат по линейной позиции LD.
-    // Возвращаем индексы C# (0-based), чтобы их можно было использовать в массиве.
     public static void DecodeLocation(int lambda, int n, out int row, out int column)
     {
         if (n <= 0)
@@ -50,17 +43,12 @@ public static class Scheme3Compressor
         if (lambda < 1 || lambda > n * n)
             throw new ArgumentOutOfRangeException(nameof(lambda),
                 "LD должен находиться в диапазоне от 1 до n*n.");
-
-        // j = ceil(lambda / n), целочисленная формула для положительных чисел.
         int textbookColumn = (lambda + n - 1) / n;
         int textbookRow = lambda - (textbookColumn - 1) * n;
 
         row = textbookRow - 1;
         column = textbookColumn - 1;
     }
-
-    // Обратное преобразование координат в линейную позицию LD.
-    // На вход подаются индексы C# (0-based).
     public static int EncodeLocation(int row, int column, int n)
     {
         if (n <= 0)
@@ -74,8 +62,6 @@ public static class Scheme3Compressor
 
         return textbookI + (textbookJ - 1) * n;
     }
-
-    // Распаковка VE и LD обратно в квадратную матрицу.
     public static int[,] Decompress(SparseMatrixData packed)
     {
         if (packed == null)
@@ -97,8 +83,6 @@ public static class Scheme3Compressor
 
         return result;
     }
-
-    // Проверка корректности сжатого представления.
     public static void ValidatePackedData(SparseMatrixData packed)
     {
         if (packed == null)
