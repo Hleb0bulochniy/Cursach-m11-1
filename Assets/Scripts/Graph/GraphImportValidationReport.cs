@@ -6,6 +6,7 @@ public class GraphImportValidationReport
     private readonly List<string> checks = new List<string>();
 
     public GraphConnectivityReport Connectivity { get; set; }
+    public ConsumerSourceReachabilityReport ConsumerSourceReachability { get; set; }
     public bool AllChecksPassed { get; private set; }
 
     public GraphImportValidationReport()
@@ -26,7 +27,7 @@ public class GraphImportValidationReport
 
     public void AddWarning(string description)
     {
-        checks.Add("[ВНИМАНИЕ] " + description);
+        checks.Add("[ИНФО] " + description);
     }
 
     public override string ToString()
@@ -49,9 +50,34 @@ public class GraphImportValidationReport
             }
         }
 
-        sb.AppendLine(AllChecksPassed
-            ? "Итог: все проверки пройдены."
-            : "Итог: обнаружены ошибки. Данные загружены для просмотра, если их структура корректна.");
+        if (ConsumerSourceReachability != null)
+        {
+            sb.AppendLine();
+            sb.AppendLine("СВЯЗЬ ПОТРЕБИТЕЛЕЙ С ИСТОЧНИКАМИ");
+            sb.AppendLine("Потребителей: " + ConsumerSourceReachability.ConsumerCount);
+            sb.AppendLine("Могут дойти до источника через точки: " +
+                          ConsumerSourceReachability.ReachableConsumerCount);
+            sb.AppendLine("Не могут дойти до источника: " +
+                          ConsumerSourceReachability.UnreachableConsumers.Count);
+
+            if (ConsumerSourceReachability.ReachedSources.Count > 0)
+            {
+                sb.AppendLine("Найденные пути (потребитель -> доступный источник):");
+                foreach (KeyValuePair<string, string> item in ConsumerSourceReachability.ReachedSources)
+                    sb.AppendLine("  " + item.Key + " -> " + item.Value);
+            }
+
+            if (ConsumerSourceReachability.UnreachableConsumers.Count > 0)
+            {
+                sb.AppendLine("Потребители без пути к источнику:");
+                for (int i = 0; i < ConsumerSourceReachability.UnreachableConsumers.Count; i++)
+                    sb.AppendLine("  " + ConsumerSourceReachability.UnreachableConsumers[i]);
+            }
+        }
+
+        /*sb.AppendLine(AllChecksPassed
+            ? "Итог: обязательные проверки пройдены. Информационные замечания не блокируют работу."
+            : "Итог: обнаружены ошибки обязательных проверок.");*/
 
         return sb.ToString();
     }

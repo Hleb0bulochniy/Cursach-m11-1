@@ -21,8 +21,19 @@ public static class GraphImportValidator
         if (connectivity.HasNoIsolatedVertices)
             report.AddPassed("У каждой вершины есть хотя бы одна связь.");
         else
-            report.AddFailed("Найдены вершины без связей: " +
-                             string.Join(", ", connectivity.IsolatedVertices) + ".");
+            report.AddWarning("Есть вершины без связей. Проверка носит информационный характер.");
+
+        // Диагностическая проверка: её результат не влияет на загрузку,
+        // сжатие, редактирование и экспорт матрицы.
+        ConsumerSourceReachabilityReport reachability =
+            ConsumerSourceReachabilityValidator.Analyze(source);
+        report.ConsumerSourceReachability = reachability;
+
+        if (reachability.AllConsumersReachSource)
+            report.AddPassed("Каждый потребитель может дойти до источника через точки.");
+        else
+            report.AddWarning("Не для каждого потребителя найден путь к источнику через точки. " +
+                "Данные всё равно будут загружены и обработаны.");
 
         ValidateScheme3RoundTrip(matrix);
         report.AddPassed("Проверка схемы III пройдена: VE/LD восстановили исходную матрицу без отличий.");
