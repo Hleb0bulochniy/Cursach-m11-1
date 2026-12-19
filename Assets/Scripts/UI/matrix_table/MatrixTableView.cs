@@ -33,16 +33,16 @@ namespace MatrixTable
         [SerializeField] private TMP_Text sizeText;
 
         [Header("5. Размеры ячеек и заголовков")]
-        [SerializeField, Min(24)] private float cellWidth = 72f;
-        [SerializeField, Min(20)] private float cellHeight = 30f;
-        [SerializeField, Min(80)] private float rowHeaderWidth = 210f;
-        [SerializeField, Min(40)] private float columnHeaderHeight = 68f;
+        [SerializeField, Min(24)] private float cellWidth = 58f;
+        [SerializeField, Min(20)] private float cellHeight = 34f;
+        [SerializeField, Min(80)] private float rowHeaderWidth = 230f;
+        [SerializeField, Min(40)] private float columnHeaderHeight = 58f;
 
         [Header("6. Цвета")]
-        [SerializeField] private Color zeroColor = Color.white;
-        [SerializeField] private Color nonZeroColor = new Color(0.78f, 0.91f, 0.82f);
-        [SerializeField] private Color headerColor = new Color(0.86f, 0.88f, 0.92f);
-        [SerializeField] private Color textColor = new Color(0.12f, 0.14f, 0.18f);
+        [SerializeField] private Color zeroColor = new Color(1f, 1f, 1f, 1f);
+        [SerializeField] private Color nonZeroColor = new Color(0.84f, 0.92f, 0.87f, 1f);
+        [SerializeField] private Color headerColor = new Color(0.88f, 0.91f, 0.95f, 1f);
+        [SerializeField] private Color textColor = new Color(0.12f, 0.14f, 0.18f, 1f);
 
         private int[,] matrix;
         private string[] vertexNames;
@@ -153,13 +153,15 @@ namespace MatrixTable
                 rowHeaders[i].gameObject.SetActive(active);
                 if (!active) continue;
 
-                string label = (i + 1) + " — " + vertexNames[i];
+                // В узком заголовке столбца оставляем только номер; полное имя видно слева.
+                string columnLabel = (i + 1).ToString();
+                string rowLabel = (i + 1) + " — " + vertexNames[i];
                 MatrixTableHeaderCell column = columnHeaders[i];
-                column.Configure(label, cellWidth, columnHeaderHeight, headerColor, textColor);
+                column.Configure(columnLabel, cellWidth, columnHeaderHeight, headerColor, textColor);
                 SetTopLeftPosition(column.RectTransform, i * cellWidth, 0f);
 
                 MatrixTableHeaderCell row = rowHeaders[i];
-                row.Configure(label, rowHeaderWidth, cellHeight, headerColor, textColor);
+                row.Configure(rowLabel, rowHeaderWidth, cellHeight, headerColor, textColor);
                 SetTopLeftPosition(row.RectTransform, 0f, i * cellHeight);
             }
         }

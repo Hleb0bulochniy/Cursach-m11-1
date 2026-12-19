@@ -18,6 +18,15 @@ namespace MatrixTable
             {
                 labelText.text = label;
                 labelText.color = fg;
+                labelText.fontSize = 12f;
+                labelText.fontStyle = FontStyles.Bold;
+                labelText.alignment = TextAlignmentOptions.Center;
+                labelText.enableAutoSizing = true;
+                labelText.fontSizeMin = 9f;
+                labelText.fontSizeMax = 12f;
+                labelText.enableWordWrapping = true;
+                labelText.overflowMode = TextOverflowModes.Ellipsis;
+                labelText.margin = new Vector4(3f, 3f, 3f, 3f);
             }
 
             if (background != null)

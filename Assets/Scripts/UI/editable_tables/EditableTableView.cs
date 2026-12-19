@@ -6,9 +6,13 @@ using UnityEngine.UI;
 
 namespace EditableGraphTables
 {
-    /// <summary>Переиспользуемая таблица ввода. При сохранении поля не пересоздаются.</summary>
+    /// <summary>
+    /// Таблица редактирования данных. Визуальный стиль задаётся централизованно здесь,
+    /// поэтому создаваемые во время выполнения ячейки выглядят так же, как интерфейс сцены.
+    /// </summary>
     public sealed class EditableTableView : MonoBehaviour
     {
+        [Header("Ссылки UI")]
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private RectTransform rowsRoot;
         [SerializeField] private TMP_InputField inputPrefab;
@@ -17,8 +21,25 @@ namespace EditableGraphTables
         [SerializeField] private Button removeLastRowButton;
         [SerializeField] private Button removeSelectedRowButton;
         [SerializeField] private TMP_Text messageText;
-        [SerializeField] private float rowHeight = 34f;
-        [SerializeField] private float columnWidth = 190f;
+
+        [Header("Размеры таблицы")]
+        [SerializeField, Min(28f)] private float rowHeight = 38f;
+        [SerializeField, Min(90f)] private float columnWidth = 190f;
+        [SerializeField] private bool fitColumnsToViewport = true;
+        [SerializeField, Min(80f)] private float minColumnWidth = 150f;
+        [SerializeField, Min(100f)] private float maxColumnWidth = 360f;
+        [SerializeField, Min(8f)] private float cellFontSize = 14f;
+        [SerializeField, Min(8f)] private float headerFontSize = 14f;
+        [SerializeField, Min(0f)] private float cellPadding = 9f;
+
+        [Header("Цветовая тема таблиц")]
+        [SerializeField] private Color headerBackground = new Color(0.88f, 0.91f, 0.95f, 1f);
+        [SerializeField] private Color headerText = new Color(0.12f, 0.17f, 0.25f, 1f);
+        [SerializeField] private Color rowBackground = new Color(1f, 1f, 1f, 1f);
+        [SerializeField] private Color alternateRowBackground = new Color(0.96f, 0.97f, 0.98f, 1f);
+        [SerializeField] private Color cellText = new Color(0.12f, 0.14f, 0.18f, 1f);
+        [SerializeField] private Color cellBorder = new Color(0.82f, 0.85f, 0.89f, 1f);
+        [SerializeField] private Color selectedCellBackground = new Color(0.88f, 0.93f, 1f, 1f);
 
         private readonly List<List<TMP_InputField>> fields = new List<List<TMP_InputField>>();
         private readonly List<TMP_InputField> headerFields = new List<TMP_InputField>();
@@ -33,6 +54,7 @@ namespace EditableGraphTables
         private bool synchronizePackedMirror;
         private int packedMatrixSize;
         private bool synchronizingMirror;
+        private float[] resolvedColumnWidths = Array.Empty<float>();
 
         public void Initialize(string title, string[] columnHeaders, List<string[]> rows,
             Action save, Action add, Action remove, bool syncPackedMirror = false,
@@ -51,6 +73,8 @@ namespace EditableGraphTables
             BindButton(addRowButton, () => onAdd?.Invoke());
             BindButton(removeLastRowButton, RemoveSelectedRow);
             BindButton(removeSelectedRowButton, RemoveSelectedRow);
+
+            ResolveColumnWidths();
             sourceRowIndices.Clear();
             if (rows != null)
                 for (int i = 0; i < rows.Count; i++) sourceRowIndices.Add(i);
@@ -89,6 +113,7 @@ namespace EditableGraphTables
                 return;
             }
 
+            ResolveColumnWidths();
             EnsureHeaderFields();
             int count = rows != null ? rows.Count : 0;
             activeRowCount = count;
@@ -106,8 +131,7 @@ namespace EditableGraphTables
 
                     string value = rows[r] != null && rows[r].Length > c ? rows[r][c] : string.Empty;
                     field.SetTextWithoutNotify(value ?? string.Empty);
-                    RectTransform rt = field.GetComponent<RectTransform>();
-                    rt.anchoredPosition = new Vector2(c * columnWidth, -(r + 1) * rowHeight);
+                    ConfigureField(field, c, r, true);
                 }
             }
 
@@ -115,6 +139,7 @@ namespace EditableGraphTables
             if (sourceRowIndices.Count > count) sourceRowIndices.RemoveRange(count, sourceRowIndices.Count - count);
             ResizeContent(count + 1);
             if (selectedRow >= count) selectedRow = -1;
+            ApplySelectionStyle();
         }
 
         public void AppendRow(string[] values)
@@ -126,6 +151,28 @@ namespace EditableGraphTables
             sourceRowIndices[sourceRowIndices.Count - 1] = -1;
         }
 
+        private void ResolveColumnWidths()
+        {
+            resolvedColumnWidths = new float[headers.Length];
+            float availableWidth = 0f;
+            if (fitColumnsToViewport && rowsRoot != null && rowsRoot.parent is RectTransform parent)
+                availableWidth = parent.rect.width;
+
+            float width = columnWidth;
+            if (availableWidth > 0f && headers.Length > 0)
+                width = Mathf.Clamp(availableWidth / headers.Length, minColumnWidth, maxColumnWidth);
+
+            for (int i = 0; i < resolvedColumnWidths.Length; i++)
+                resolvedColumnWidths[i] = width;
+        }
+
+        private float GetColumnX(int column)
+        {
+            float x = 0f;
+            for (int i = 0; i < column && i < resolvedColumnWidths.Length; i++) x += resolvedColumnWidths[i];
+            return x;
+        }
+
         private void EnsureHeaderFields()
         {
             while (headerFields.Count < headers.Length)
@@ -133,8 +180,6 @@ namespace EditableGraphTables
                 TMP_InputField field = Instantiate(inputPrefab, rowsRoot);
                 field.gameObject.SetActive(true);
                 field.interactable = false;
-                field.textComponent.fontStyle = FontStyles.Bold;
-                if (field.targetGraphic is Image image) image.color = new Color(.82f, .86f, .91f);
                 headerFields.Add(field);
             }
 
@@ -144,7 +189,8 @@ namespace EditableGraphTables
                 bool active = c < headers.Length;
                 field.gameObject.SetActive(active);
                 if (!active) continue;
-                ConfigureField(field, c * columnWidth, 0f, headers[c], false);
+                field.SetTextWithoutNotify(headers[c]);
+                ConfigureField(field, c, -1, false);
             }
         }
 
@@ -158,7 +204,7 @@ namespace EditableGraphTables
                 {
                     TMP_InputField field = Instantiate(inputPrefab, rowsRoot);
                     field.gameObject.SetActive(true);
-                    ConfigureField(field, c * columnWidth, -(rowIndex + 1) * rowHeight, string.Empty, true);
+                    ConfigureField(field, c, rowIndex, true);
                     row.Add(field);
 
                     TMP_InputField captured = field;
@@ -170,6 +216,54 @@ namespace EditableGraphTables
             }
         }
 
+        private void ConfigureField(TMP_InputField field, int column, int row, bool editable)
+        {
+            RectTransform rt = field.GetComponent<RectTransform>();
+            float width = column < resolvedColumnWidths.Length ? resolvedColumnWidths[column] : columnWidth;
+            rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
+            rt.pivot = new Vector2(0f, 1f);
+            rt.localScale = Vector3.one;
+            rt.localRotation = Quaternion.identity;
+            rt.sizeDelta = new Vector2(Mathf.Max(40f, width - 2f), rowHeight - 2f);
+            rt.anchoredPosition = new Vector2(GetColumnX(column), row < 0 ? 0f : -(row + 1) * rowHeight);
+
+            field.interactable = editable;
+            field.readOnly = !editable;
+            field.transition = Selectable.Transition.ColorTint;
+            field.SetTextWithoutNotify(field.text ?? string.Empty);
+            field.caretColor = cellText;
+            field.selectionColor = new Color(0.35f, 0.57f, 0.82f, 0.35f);
+
+            if (field.targetGraphic is Image image)
+            {
+                image.color = row < 0 ? headerBackground : (row % 2 == 0 ? rowBackground : alternateRowBackground);
+                image.raycastTarget = true;
+                image.preserveAspect = false;
+            }
+
+            if (field.textComponent != null)
+            {
+                TMP_Text text = field.textComponent;
+                text.fontSize = row < 0 ? headerFontSize : cellFontSize;
+                text.color = row < 0 ? headerText : cellText;
+                text.fontStyle = row < 0 ? FontStyles.Bold : FontStyles.Normal;
+                text.alignment = TextAlignmentOptions.MidlineLeft;
+                text.enableAutoSizing = true;
+                text.fontSizeMin = Mathf.Max(9f, (row < 0 ? headerFontSize : cellFontSize) - 2f);
+                text.fontSizeMax = row < 0 ? headerFontSize : cellFontSize;
+                text.enableWordWrapping = false;
+                text.overflowMode = TextOverflowModes.Ellipsis;
+                text.margin = new Vector4(cellPadding, 1f, cellPadding, 1f);
+            }
+
+            // У исходного шаблона не всегда есть визуальная граница, поэтому добавляем тонкий Outline.
+            Outline outline = field.GetComponent<Outline>();
+            if (outline == null) outline = field.gameObject.AddComponent<Outline>();
+            outline.effectColor = cellBorder;
+            outline.effectDistance = new Vector2(1f, -1f);
+            outline.useGraphicAlpha = true;
+        }
+
         private void SelectField(TMP_InputField field)
         {
             for (int r = 0; r < activeRowCount; r++)
@@ -177,15 +271,31 @@ namespace EditableGraphTables
                 if (fields[r].Contains(field))
                 {
                     selectedRow = r;
+                    ApplySelectionStyle();
                     if (messageText != null) messageText.text = "Выбрана строка: " + (r + 1);
                     return;
                 }
             }
         }
 
+        private void ApplySelectionStyle()
+        {
+            for (int r = 0; r < activeRowCount; r++)
+            {
+                for (int c = 0; c < fields[r].Count; c++)
+                {
+                    TMP_InputField field = fields[r][c];
+                    if (field == null || field.targetGraphic is not Image image) continue;
+                    image.color = r == selectedRow ? selectedCellBackground :
+                        (r % 2 == 0 ? rowBackground : alternateRowBackground);
+                }
+            }
+        }
+
         private void RemoveSelectedRow()
         {
-            if (selectedRow < 0 || selectedRow >= activeRowCount || !fields[selectedRow][0].gameObject.activeSelf)
+            if (selectedRow < 0 || selectedRow >= activeRowCount || fields[selectedRow].Count == 0 ||
+                !fields[selectedRow][0].gameObject.activeSelf)
             {
                 SetMessage("Сначала выберите строку, которую нужно удалить.");
                 return;
@@ -194,14 +304,8 @@ namespace EditableGraphTables
             List<string[]> rows = ReadRows();
             rows.RemoveAt(selectedRow);
             if (selectedRow < sourceRowIndices.Count) sourceRowIndices.RemoveAt(selectedRow);
-            int removedIndex = selectedRow;
             selectedRow = -1;
             Render(rows);
-            if (removedIndex < sourceRowIndices.Count)
-            {
-                // Индексы исходных строк после удаления сдвигаются, поэтому
-                // сохраняем исходное соответствие для оставшихся записей отдельно.
-            }
             SetMessage("Строка удалена из таблицы. Нажмите «Сохранить».");
         }
 
@@ -253,27 +357,16 @@ namespace EditableGraphTables
             finally { synchronizingMirror = false; }
         }
 
-        private void ConfigureField(TMP_InputField field, float x, float y, string value, bool editable)
-        {
-            RectTransform rt = field.GetComponent<RectTransform>();
-            rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
-            rt.pivot = new Vector2(0f, 1f);
-            rt.sizeDelta = new Vector2(columnWidth - 3f, rowHeight - 3f);
-            rt.anchoredPosition = new Vector2(x, y);
-            field.interactable = editable;
-            field.SetTextWithoutNotify(value ?? string.Empty);
-        }
-
         private void ResizeContent(int rowCount)
         {
-            rowsRoot.sizeDelta = new Vector2(headers.Length * columnWidth, rowCount * rowHeight);
+            float totalWidth = 0f;
+            for (int i = 0; i < resolvedColumnWidths.Length; i++) totalWidth += resolvedColumnWidths[i];
+            rowsRoot.sizeDelta = new Vector2(totalWidth, rowCount * rowHeight);
         }
 
         private static void BindButton(Button button, Action callback)
         {
             if (button == null) return;
-            // Кнопки Save уже связаны с менеджером через persistent OnClick сцены.
-            // Не добавляем второй обработчик, иначе каждое сохранение выполняется дважды.
             if (button.onClick.GetPersistentEventCount() > 0) return;
             button.onClick.RemoveAllListeners();
             button.onClick.AddListener(() => callback?.Invoke());

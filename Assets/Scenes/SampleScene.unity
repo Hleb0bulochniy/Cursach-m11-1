@@ -7251,7 +7251,7 @@ MonoBehaviour:
   removeLastRowButton: {fileID: 1185322843}
   removeSelectedRowButton: {fileID: 0}
   messageText: {fileID: 1825300333}
-  rowHeight: 34
+  rowHeight: 38
   columnWidth: 190
 --- !u!114 &1088452084
 MonoBehaviour:
@@ -8157,7 +8157,7 @@ MonoBehaviour:
   removeLastRowButton: {fileID: 1032360962}
   removeSelectedRowButton: {fileID: 0}
   messageText: {fileID: 1184265710}
-  rowHeight: 34
+  rowHeight: 38
   columnWidth: 190
 --- !u!114 &1240592949
 MonoBehaviour:
@@ -9992,13 +9992,13 @@ MonoBehaviour:
   headerPrefab: {fileID: 2034053422167315163, guid: 7bdd72ffecf267d41a0bea672436b946, type: 3}
   titleText: {fileID: 959603269}
   sizeText: {fileID: 265155156}
-  cellWidth: 72
-  cellHeight: 30
-  rowHeaderWidth: 210
-  columnHeaderHeight: 68
+  cellWidth: 58
+  cellHeight: 34
+  rowHeaderWidth: 230
+  columnHeaderHeight: 58
   zeroColor: {r: 1, g: 1, b: 1, a: 1}
-  nonZeroColor: {r: 0.78, g: 0.91, b: 0.82, a: 1}
-  headerColor: {r: 0.86, g: 0.88, b: 0.92, a: 1}
+  nonZeroColor: {r: 0.84, g: 0.92, b: 0.87, a: 1}
+  headerColor: {r: 0.88, g: 0.91, b: 0.95, a: 1}
   textColor: {r: 0.12, g: 0.14, b: 0.18, a: 1}
 --- !u!1 &1531081916
 GameObject:
@@ -10669,7 +10669,7 @@ MonoBehaviour:
   removeLastRowButton: {fileID: 1317445182}
   removeSelectedRowButton: {fileID: 0}
   messageText: {fileID: 1822275777}
-  rowHeight: 34
+  rowHeight: 38
   columnWidth: 190
 --- !u!114 &1595962776
 MonoBehaviour:
