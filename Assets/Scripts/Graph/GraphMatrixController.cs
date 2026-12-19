@@ -9,6 +9,12 @@ public class GraphMatrixController : MonoBehaviour
     public AdjacencyMatrix Matrix { get; private set; }
     public GraphImportValidationReport ValidationReport { get; private set; }
 
+    public void SetWorkingGraph(GraphData graph, AdjacencyMatrix matrix)
+    {
+        if (graph == null || matrix == null) throw new ArgumentNullException("Рабочий граф и матрица обязательны.");
+        LoadedGraph = graph; Matrix = matrix;
+    }
+
     public void LoadAndBuildMatrix()
     {
         LoadedGraph = null;

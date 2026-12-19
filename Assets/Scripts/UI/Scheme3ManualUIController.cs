@@ -1,3 +1,4 @@
+using EditableGraphTables;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -32,6 +33,9 @@ public class Scheme3ManualUIController : MonoBehaviour
     private const int CategoryWidth = 16;
     private const int NameWidth = 46;
     private const int ValueWidth = 12;
+    private const string LastExportPathKey = "Scheme3_LastExportedJsonPath";
+
+    public TMP_Text SharedStatusText => statusText;
 
     private void Start()
     {
@@ -233,6 +237,8 @@ public class Scheme3ManualUIController : MonoBehaviour
             string path = Path.Combine(Application.persistentDataPath, fileName);
             string json = JsonUtility.ToJson(exportData, true);
             File.WriteAllText(path, json, new UTF8Encoding(false));
+            PlayerPrefs.SetString(LastExportPathKey, path);
+            PlayerPrefs.Save();
 
             SetStatus("Экспорт завершён. Файл: " + fileName + "\nПуть: " + path +
                       "\nВершин: " + exportData.vertices.Count + "; связей: " + exportData.edges.Count + ".");
@@ -345,26 +351,20 @@ public class Scheme3ManualUIController : MonoBehaviour
         else Debug.LogWarning("Не назначено текстовое поле вывода Scroll View.");
     }
 
+    public void AppendStatusMessage(string value) { SetStatus(value); }
+
     private void SetStatus(string value)
     {
         string entry = "[" + DateTime.Now.ToString("HH:mm:ss") + "] " + value;
-
         if (statusText != null)
-        {
-            if (string.IsNullOrEmpty(statusText.text))
-                statusText.text = entry;
-            else
-                statusText.text += "\n" + entry;
-
-            if (commentScrollRect != null)
-            {
-                Canvas.ForceUpdateCanvases();
-                commentScrollRect.verticalNormalizedPosition = 0f;
-                Canvas.ForceUpdateCanvases();
-            }
-        }
-
+            statusText.text = string.IsNullOrEmpty(statusText.text) ? entry : statusText.text + "\n" + entry;
         Debug.Log(entry);
+        if (commentScrollRect != null)
+        {
+            Canvas.ForceUpdateCanvases();
+            commentScrollRect.verticalNormalizedPosition = 0f;
+            Canvas.ForceUpdateCanvases();
+        }
     }
 
     private static string Pad(string value, int width)

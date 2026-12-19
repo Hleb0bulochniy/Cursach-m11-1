@@ -1,4 +1,4 @@
-/*using System.IO;
+﻿using System.IO;
 using MatrixTable;
 using TMPro;
 using UnityEditor;
@@ -57,8 +57,11 @@ namespace MatrixTable.Editor
             Button restoredButton = CreateButton("ShowRestoredButton", panel, "Восстановленная матрица");
             SetRect((RectTransform)restoredButton.transform, new Vector2(256, -76), new Vector2(250, 42), new Vector2(0, 1), new Vector2(0, 1));
 
+            Button saveRestoredButton = CreateButton("SaveRestoredMatrixButton", panel, "Сохранить матрицу");
+            SetRect((RectTransform)saveRestoredButton.transform, new Vector2(520, -76), new Vector2(210, 42), new Vector2(0, 1), new Vector2(0, 1));
+
             TMP_Text status = CreateText("StatusText", panel, "Матрица пока не загружена.", 14, FontStyles.Normal, TextAlignmentOptions.Left);
-            SetRect(status.rectTransform, new Vector2(530, -78), new Vector2(800, 36), new Vector2(0, 1), new Vector2(0, 1));
+            SetRect(status.rectTransform, new Vector2(750, -78), new Vector2(600, 36), new Vector2(0, 1), new Vector2(0, 1));
 
             const float left = 24f;
             const float top = 140f;
@@ -119,12 +122,12 @@ namespace MatrixTable.Editor
             Scrollbar vertical = CreateScrollbar("VerticalScrollbar", panel, true);
             SetRect((RectTransform)vertical.transform, new Vector2(-8, -(top + colHeaderHeight)), new Vector2(16, bodyH), new Vector2(1, 1), new Vector2(1, 1));
             scrollRect.verticalScrollbar = vertical;
-            scrollRect.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHideAndExpandViewport;
+            scrollRect.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
 
             Scrollbar horizontal = CreateScrollbar("HorizontalScrollbar", panel, false);
             SetRect((RectTransform)horizontal.transform, new Vector2(left + rowHeaderWidth, 8), new Vector2(bodyW, 16), new Vector2(0, 0), new Vector2(0, 0));
             scrollRect.horizontalScrollbar = horizontal;
-            scrollRect.horizontalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHideAndExpandViewport;
+            scrollRect.horizontalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
 
             GameObject tableObject = new GameObject("MatrixTableView", typeof(RectTransform), typeof(MatrixTableView));
             tableObject.transform.SetParent(panel, false);
@@ -148,6 +151,7 @@ namespace MatrixTable.Editor
             SerializedObject controllerSO = new SerializedObject(controller);
             controllerSO.FindProperty("tableView").objectReferenceValue = view;
             controllerSO.FindProperty("statusText").objectReferenceValue = status;
+            controllerSO.FindProperty("saveRestoredButton").objectReferenceValue = saveRestoredButton;
             controllerSO.ApplyModifiedPropertiesWithoutUndo();
 
             UnityEventTools.AddPersistentListener(originalButton.onClick, controller.ShowOriginalMatrix);
@@ -169,21 +173,21 @@ namespace MatrixTable.Editor
 
         private static GameObject CreateCellPrefab()
         {
-            GameObject go = new GameObject("MatrixCell", typeof(RectTransform), typeof(Image), typeof(MatrixTableCell));
-            Image image = go.GetComponent<Image>();
-            image.color = Color.white;
-            TMP_Text text = CreateText("Value", go.transform, "0", 14, FontStyles.Normal, TextAlignmentOptions.Center);
-            Stretch(text.rectTransform);
-
+            GameObject go = new GameObject("MatrixCell", typeof(RectTransform), typeof(Image), typeof(TMP_InputField), typeof(MatrixTableCell));
+            Image image = go.GetComponent<Image>(); image.color = Color.white;
+            RectTransform textViewport = CreateUI("Text Area", go.transform); Stretch(textViewport);
+            textViewport.offsetMin = new Vector2(3, 1); textViewport.offsetMax = new Vector2(-3, -1);
+            TMP_Text text = CreateText("Text", textViewport, "0", 14, FontStyles.Normal, TextAlignmentOptions.Center); Stretch(text.rectTransform);
+            TMP_InputField input = go.GetComponent<TMP_InputField>();
+            input.targetGraphic = image; input.textViewport = textViewport; input.textComponent = text;
+            input.contentType = TMP_InputField.ContentType.IntegerNumber;
             SerializedObject so = new SerializedObject(go.GetComponent<MatrixTableCell>());
             so.FindProperty("background").objectReferenceValue = image;
-            so.FindProperty("valueText").objectReferenceValue = text;
+            so.FindProperty("valueInput").objectReferenceValue = input;
             so.ApplyModifiedPropertiesWithoutUndo();
-
             string path = Prefabs + "/MatrixCell.prefab";
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(go, path);
-            Object.DestroyImmediate(go);
-            return prefab;
+            Object.DestroyImmediate(go); return prefab;
         }
 
         private static GameObject CreateHeaderPrefab()
@@ -295,4 +299,3 @@ namespace MatrixTable.Editor
         }
     }
 }
-*/

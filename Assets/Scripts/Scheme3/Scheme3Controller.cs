@@ -7,6 +7,13 @@ public class Scheme3Controller : MonoBehaviour
 
     public SparseMatrixData PackedMatrix { get; private set; }
     public int[,] RestoredMatrix { get; private set; }
+    public void SetPackedMatrix(SparseMatrixData packed)
+    {
+        Scheme3Compressor.ValidatePackedData(packed);
+        PackedMatrix = packed;
+        RestoredMatrix = Scheme3Compressor.Decompress(packed);
+    }
+
     public void CompressAndCheck()
     {
         try

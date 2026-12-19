@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -46,6 +47,8 @@ namespace MatrixTable
         private int[,] matrix;
         private string[] vertexNames;
         private readonly List<MatrixTableCell> visibleCells = new List<MatrixTableCell>();
+        private bool editable;
+        private Action<int,int,string> onCellEdited;
         private int previousFirstRow = -1;
         private int previousFirstColumn = -1;
         private int previousVisibleRows = -1;
@@ -102,6 +105,8 @@ namespace MatrixTable
             SyncHeaders();
             RefreshVisibleCells(true);
         }
+
+        public void SetEditable(bool canEdit, Action<int,int,string> callback) { editable = canEdit; onCellEdited = callback; RefreshVisibleCells(true); }
 
         public void RefreshData()
         {
@@ -186,7 +191,7 @@ namespace MatrixTable
                     int column = firstColumn + c;
                     MatrixTableCell cell = visibleCells[index++];
                     cell.gameObject.SetActive(true);
-                    cell.Configure(cellWidth, cellHeight, matrix[row, column], zeroColor, nonZeroColor, textColor);
+                    cell.Configure(cellWidth, cellHeight, matrix[row, column], zeroColor, nonZeroColor, textColor, row, column, editable, onCellEdited);
                     SetTopLeftPosition(cell.RectTransform, column * cellWidth, row * cellHeight);
                 }
             }
