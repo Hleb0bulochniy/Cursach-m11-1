@@ -47,6 +47,11 @@ namespace MatrixTable
         private int[,] matrix;
         private string[] vertexNames;
         private readonly List<MatrixTableCell> visibleCells = new List<MatrixTableCell>();
+        private readonly List<MatrixTableHeaderCell> columnHeaders = new List<MatrixTableHeaderCell>();
+        private readonly List<MatrixTableHeaderCell> rowHeaders = new List<MatrixTableHeaderCell>();
+        private bool layoutInitialized;
+        private bool hasData;
+        private int lastMatrixSize = -1;
         private bool editable;
         private Action<int,int,string> onCellEdited;
         private int previousFirstRow = -1;
@@ -90,18 +95,33 @@ namespace MatrixTable
                 return;
             }
 
+            bool sizeChanged = !hasData || lastMatrixSize != n;
+            bool namesChanged = sizeChanged || vertexNames == null;
+            if (!namesChanged)
+            {
+                for (int i = 0; i < n; i++)
+                    if (!string.Equals(vertexNames[i], names[i], StringComparison.Ordinal))
+                    { namesChanged = true; break; }
+            }
+
             matrix = sourceMatrix;
             vertexNames = (string[])names.Clone();
+            hasData = true;
+            lastMatrixSize = n;
 
             if (titleText != null) titleText.text = title;
             if (sizeText != null) sizeText.text = n + " × " + n;
 
-            RebuildHeaders();
+            if (namesChanged) RebuildHeaders();
             previousFirstRow = previousFirstColumn = -1;
             previousVisibleRows = previousVisibleColumns = -1;
 
-            Canvas.ForceUpdateCanvases();
-            bodyScrollRect.normalizedPosition = new Vector2(0f, 1f);
+            if (!layoutInitialized)
+            {
+                Canvas.ForceUpdateCanvases();
+                layoutInitialized = true;
+            }
+            if (sizeChanged) bodyScrollRect.normalizedPosition = new Vector2(0f, 1f);
             SyncHeaders();
             RefreshVisibleCells(true);
         }
@@ -121,18 +141,24 @@ namespace MatrixTable
             SetContentSize(columnHeaderContent, n * cellWidth, columnHeaderHeight);
             SetContentSize(rowHeaderContent, rowHeaderWidth, n * cellHeight);
 
-            DestroyChildren(rowHeaderContent);
-            DestroyChildren(columnHeaderContent);
+            while (columnHeaders.Count < n)
+                columnHeaders.Add(Instantiate(headerPrefab, columnHeaderContent));
+            while (rowHeaders.Count < n)
+                rowHeaders.Add(Instantiate(headerPrefab, rowHeaderContent));
 
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < columnHeaders.Count; i++)
             {
-                string label = (i + 1) + " — " + vertexNames[i];
+                bool active = i < n;
+                columnHeaders[i].gameObject.SetActive(active);
+                rowHeaders[i].gameObject.SetActive(active);
+                if (!active) continue;
 
-                MatrixTableHeaderCell column = Instantiate(headerPrefab, columnHeaderContent);
+                string label = (i + 1) + " — " + vertexNames[i];
+                MatrixTableHeaderCell column = columnHeaders[i];
                 column.Configure(label, cellWidth, columnHeaderHeight, headerColor, textColor);
                 SetTopLeftPosition(column.RectTransform, i * cellWidth, 0f);
 
-                MatrixTableHeaderCell row = Instantiate(headerPrefab, rowHeaderContent);
+                MatrixTableHeaderCell row = rowHeaders[i];
                 row.Configure(label, rowHeaderWidth, cellHeight, headerColor, textColor);
                 SetTopLeftPosition(row.RectTransform, 0f, i * cellHeight);
             }
